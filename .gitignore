@@ -1,0 +1,4 @@
+# Local/private config backups
+.firebase/
+*.log
+.DS_Store

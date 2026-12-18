@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090910">
+  <meta name="description" content="Kenobi Master League – Project Motor Racing GT3 Championship">
+  <title>Kenobi Master League | Season 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">K</span><span>KENOBI<small>MASTER LEAGUE</small></span></a>
+  <nav><a href="#liga">Liga</a><a href="#fahrer">Fahrer</a><a href="#kalender">Kalender</a><a href="#wertung">Wertung</a><a href="#regeln">Regelwerk</a></nav>
+  <a class="button button-small" href="#anmeldung">Anmelden <span>↗</span></a>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow"><i></i> PROJECT MOTOR RACING <b>·</b> GT3 <b>·</b> SEASON 1</div>
+    <h1>RACE HARD.<br><em>RESPECT HARDER.</em></h1>
+    <p class="hero-copy">Eine Community. Eine Meisterschaft. Racing auf Augenhöhe.<br>Willkommen in der Kenobi Master League.</p>
+    <div class="hero-actions"><a class="button" href="#anmeldung">Startplatz sichern <span>↗</span></a><a class="button button-ghost" href="#fahrer">Fahrerfeld ansehen</a></div>
+    <div class="hero-metrics"><div><strong>GT3</strong><small>Rennklasse</small></div><div><strong>2–99</strong><small>Startnummern</small></div><div><strong>FAIRPLAY</strong><small>First on track</small></div></div>
+  </div>
+  <div class="hero-stamp">KML<br><span>SEASON 01</span></div>
+</section>
+<div class="ticker">KENOBI MASTER LEAGUE <b>✦</b> PROJECT MOTOR RACING <b>✦</b> GT3 CHAMPIONSHIP <b>✦</b> FAIRPLAY FIRST <b>✦</b> KENOBI MASTER LEAGUE</div>
+
+<section id="liga" class="section">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">01 / DIE LIGA</div><h2>BUILT BY RACERS.<br><span>DRIVEN BY RESPECT.</span></h2></div><p>Die Kenobi Master League ist eine Community-Liga von BennyBroKenobi, age_kevin32, age_unomys und scr1ptv. Unser Ziel: eine faire, sportliche Rennplattform für Simracing-Begeisterte.</p></div>
+    <div class="feature-grid">
+      <article class="feature"><b>01 — COMPETITION</b><h3>GT3 RACING</h3><p>Alle Meisterschaftsrennen werden in der GT3-Klasse von Project Motor Racing ausgetragen.</p></article>
+      <article class="feature"><b>02 — COMMUNITY</b><h3>GEMEINSAM SCHNELLER</h3><p>Respektvoller Umgang und gemeinsamer Wettbewerb stehen neben der Pace im Mittelpunkt.</p></article>
+      <article class="feature"><b>03 — RACE CONTROL</b><h3>KLARE ENTSCHEIDUNGEN</h3><p>Die Rennleitung überwacht das Regelwerk und entscheidet über strittige Situationen.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="fahrer" class="section section-dark">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">02 / DRIVER GRID</div><h2>DAS FAHRERFELD<span>.</span></h2></div><p>Alle eingegangenen Anmeldungen erscheinen hier zentral und werden automatisch aktualisiert. Kontaktdaten bleiben privat.</p></div>
+    <div class="stat-row"><div class="stat"><strong id="driverCount">–</strong><span>Anmeldungen</span></div><div class="stat"><strong id="approvedCount">–</strong><span>Bestätigt</span></div><div class="stat"><strong>2–99</strong><span>Nummern verfügbar</span></div></div>
+    <div class="table-wrap"><table><thead><tr><th>STARTNR.</th><th>FAHRER</th><th>FAHRZEUG</th><th>STATUS</th></tr></thead><tbody id="driverRows"><tr><td colspan="4" class="empty">Lade Fahrerfeld …</td></tr></tbody></table></div>
+    <p class="subnote" id="driverNotice">Die Liste aktualisiert sich automatisch.</p>
+  </div>
+</section>
+
+<section id="anmeldung" class="section">
+  <div class="wrap split">
+    <div><div class="kicker">03 / JOIN THE GRID</div><h2>DEIN PLATZ.<br><span>DEIN RENNEN.</span></h2><p class="lead">Melde dich für die KML Season 1 an. Die Startnummern werden nach dem Prinzip „Wer zuerst kommt, fährt zuerst“ vergeben.</p>
+      <div class="rule-points"><p><b>01</b> Nur GT3-Fahrzeuge</p><p><b>02</b> Startnummern von 2 bis 99</p><p><b>03</b> Fahrzeugwechsel nur mit Genehmigung</p></div>
+    </div>
+    <form id="registerForm" class="panel">
+      <div class="panel-top"><span>FAHRERREGISTRIERUNG</span><span class="live-dot">● LIVE</span></div>
+      <label>Fahrername <input name="driverName" maxlength="32" required placeholder="Dein Ingame-Name"></label>
+      <div class="form-grid">
+        <label>Startnummer <select name="number" id="numberSelect" required><option value="">Nummer wählen</option></select></label>
+        <label>Fahrzeug <input name="vehicle" maxlength="60" required placeholder="z. B. Porsche 911 GT3 R"></label>
+      </div>
+      <label>E-Mail für Rückfragen <input name="email" type="email" maxlength="120" required placeholder="name@example.com"></label>
+      <label>Discord-Name <input name="discord" maxlength="60" placeholder="Optional"></label>
+      <label class="check"><input type="checkbox" name="accepted" required><span>Ich habe das <a href="#regeln">Regelwerk</a> gelesen und akzeptiere die Teilnahmebedingungen.</span></label>
+      <button class="button button-full" type="submit" id="registerButton">Anmeldung verbindlich absenden <span>↗</span></button>
+      <p class="form-message" id="registerMessage" aria-live="polite"></p>
+      <small class="privacy-note">Deine E-Mail-Adresse und dein Discord-Name werden nicht öffentlich angezeigt und sind nur für die Rennleitung zugänglich.</small>
+    </form>
+  </div>
+</section>
+
+<section id="kalender" class="section section-dark">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">04 / RACE CALENDAR</div><h2>DER RENN-<br><span>KALENDER.</span></h2></div><p>Die offiziellen Termine werden von der Rennleitung veröffentlicht.</p></div>
+    <div class="table-wrap"><table><thead><tr><th>RUNDE</th><th>DATUM</th><th>STRECKE</th><th>STATUS</th></tr></thead><tbody id="calendarRows"><tr><td colspan="4" class="empty">Noch keine Termine veröffentlicht.</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="wertung" class="section">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">05 / CHAMPIONSHIP</div><h2>MEISTERSCHAFTS-<br><span>WERTUNG.</span></h2></div><p>Die Rennleitung trägt die Punkte gemäß der gültigen Wertung ein. Die Gesamtwertung wird automatisch berechnet.</p></div>
+    <div class="table-wrap"><table><thead><tr><th>POS.</th><th>FAHRER</th><th>STARTS</th><th>PUNKTE</th></tr></thead><tbody id="standingRows"><tr><td colspan="4" class="empty">Noch keine Wertungsdaten vorhanden.</td></tr></tbody></table></div>
+    <h3 class="subheading">LETZTE ERGEBNISSE</h3>
+    <div class="table-wrap"><table><thead><tr><th>RUNDE</th><th>STRECKE</th><th>FAHRER</th><th>ERGEBNIS</th><th>PUNKTE</th></tr></thead><tbody id="resultRows"><tr><td colspan="5" class="empty">Noch keine Rennergebnisse veröffentlicht.</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="regeln" class="section section-dark">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">06 / REGULATIONS</div><h2>REGELN. KLAR.<br><span>FÜR ALLE.</span></h2></div><p>Offizielles Regelwerk Season 1 · Project Motor Racing GT3 · Version 1.0 · November 2026.</p></div>
+    <div class="feature-grid rules-grid">
+      <article class="feature"><b>§2 / FAHRZEUGE</b><h3>GT3 ONLY</h3><p>Fahrzeugwahl bei Anmeldung. Wechsel während der Saison nur nach Absprache und Genehmigung der Rennleitung.</p></article>
+      <article class="feature"><b>§3 / STARTNUMMERN</b><h3>2 BIS 99</h3><p>Die Startnummer 1 ist dem amtierenden Meister vorbehalten. Vergabe nach dem Prinzip „Wer zuerst kommt, fährt zuerst“.</p></article>
+      <article class="feature"><b>§4 / LIVERIES</b><h3>DEIN DESIGN</h3><p>Eigene Lackierungen vor Saisonbeginn einreichen und freigeben lassen. Frontscheibe bleibt unverändert.</p></article>
+      <article class="feature"><b>§6 / RACE DAY</b><h3>3 SESSIONS</h3><p>Freies Training, Qualifikation und Rennen gehören zum Renntag.</p></article>
+      <article class="feature"><b>§7 / WERTUNG</b><h3>50 % DISTANZ</h3><p>Mindestens 50 % der Renndistanz sind für eine Wertung erforderlich. DNS und DNF erhalten 0 Punkte.</p></article>
+      <article class="feature"><b>§8 / STRAFEN</b><h3>FAIRPLAY FIRST</h3><p>Die Rennleitung bewertet Vorfälle und kann Zeitstrafen oder Grid Penalties aussprechen.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="admin-section">
+  <div class="wrap">
+    <div class="admin-heading"><div><div class="kicker">RACE CONTROL</div><h2>RENNLEITUNG<span>.</span></h2></div><button class="button button-ghost" id="adminToggle">Admin-Login öffnen</button></div>
+    <div id="adminPanel" class="admin-panel hidden">
+      <form id="loginForm" class="panel login-panel">
+        <h3>ADMIN LOGIN</h3><label>E-Mail<input type="email" name="email" required autocomplete="username"></label>
+        <label>Passwort<input type="password" name="password" required autocomplete="current-password"></label>
+        <button class="button button-full" type="submit">Einloggen</button><p class="form-message" id="loginMessage"></p>
+      </form>
+      <div id="adminWorkspace" class="hidden">
+        <div class="admin-bar"><span id="adminIdentity">Angemeldet</span><button class="button button-ghost button-small" id="logoutButton">Abmelden</button></div>
+        <div class="admin-grid">
+          <div class="panel"><h3>EINGEGANGENE ANMELDUNGEN</h3><div id="adminRegistrations" class="admin-list">Lade …</div></div>
+          <div class="panel"><h3>RENNTERMIN ANLEGEN</h3><form id="eventForm"><label>Runde<input name="round" required placeholder="Runde 1"></label><label>Datum<input name="date" type="date" required></label><label>Strecke<input name="track" required></label><button class="button button-full" type="submit">Termin speichern</button><p class="form-message" id="eventMessage"></p></form></div>
+          <div class="panel"><h3>ERGEBNIS EINTRAGEN</h3><form id="resultForm"><label>Runde<input name="round" required placeholder="Runde 1"></label><label>Strecke<input name="track" required></label><label>Fahrer<select name="driverId" id="resultDriver" required><option value="">Fahrer wählen</option></select></label><div class="form-grid"><label>Status<select name="status"><option value="FIN">FIN</option><option value="DNF">DNF</option><option value="DNS">DNS</option></select></label><label>Punkte<input name="points" type="number" min="0" step="0.5" value="0" required></label></div><label>Zeitstrafe (Sekunden)<input name="penalty" type="number" min="0" step="0.1" value="0"></label><button class="button button-full" type="submit">Ergebnis veröffentlichen</button><p class="form-message" id="resultMessage"></p></form></div>
+          <div class="panel"><h3>DATEN / TESTHILFEN</h3><p class="muted">Die Daten liegen zentral in Firebase. Änderungen sind für alle Besucher sichtbar.</p><button class="button button-ghost button-full" id="refreshButton">Daten neu laden</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap footer-row"><div><b>KENOBI MASTER LEAGUE</b><br>Project Motor Racing · GT3 · Season 1</div><div>Fairplay first. Racing always.<br><span>Firebase Testsystem · Season 1 · V1.0</span></div></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

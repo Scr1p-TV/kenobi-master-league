@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Nach dem Erstellen der Admin-Konten deren UID hier eintragen.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid in [
+          "KNWPVicwI6epkMEsnL0ZYIQy0Yw1"
+        ];
+    }
+
+    match /registrations/{number} {
+      // Öffentlich sind ausschließlich Name, Nummer, Fahrzeug und Status.
+      allow read: if true;
+      allow create: if number.matches('^(?:[2-9]|[1-9][0-9])$')
+        && request.resource.data.keys().hasOnly(['driverName','number','vehicle','status','createdAt'])
+        && request.resource.data.keys().hasAll(['driverName','number','vehicle','status','createdAt'])
+        && request.resource.data.number == int(number)
+        && request.resource.data.driverName is string
+        && request.resource.data.driverName.size() >= 2
+        && request.resource.data.driverName.size() <= 32
+        && request.resource.data.vehicle is string
+        && request.resource.data.vehicle.size() >= 2
+        && request.resource.data.vehicle.size() <= 60
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && !exists(/databases/$(database)/documents/registrations/$(number))
+        && existsAfter(/databases/$(database)/documents/registrationPrivate/$(number));
+      allow update, delete: if isAdmin();
+    }
+
+    match /registrationPrivate/{number} {
+      // Kontaktinformationen sind niemals öffentlich lesbar.
+      allow read: if isAdmin();
+      allow create: if number.matches('^(?:[2-9]|[1-9][0-9])$')
+        && request.resource.data.keys().hasOnly(['email','discord','createdAt'])
+        && request.resource.data.keys().hasAll(['email','discord','createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && request.resource.data.email.size() <= 120
+        && request.resource.data.discord is string
+        && request.resource.data.discord.size() <= 60
+        && request.resource.data.createdAt == request.time
+        && !exists(/databases/$(database)/documents/registrationPrivate/$(number))
+        && existsAfter(/databases/$(database)/documents/registrations/$(number));
+      allow update, delete: if isAdmin();
+    }
+
+    match /events/{eventId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /results/{resultId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
