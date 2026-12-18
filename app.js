@@ -66,26 +66,74 @@ function fillResultDrivers(){
 }
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
-$("registerForm").addEventListener("submit",async e=>{
-  e.preventDefault(); if(!configured)return;
-  const f=new FormData(e.currentTarget), number=Number(f.get("number"));
-  const payload={driverName:String(f.get("driverName")).trim(),number,vehicle:String(f.get("vehicle")).trim(),email:String(f.get("email")).trim(),discord:String(f.get("discord")||"").trim()};
-  if(!f.get("accepted")){msg("registerMessage","Bitte Regelwerk bestätigen.",true);return;}
-  if(!payload.driverName||!payload.vehicle||!payload.email||number<2||number>99){msg("registerMessage","Bitte alle Pflichtfelder korrekt ausfüllen.",true);return;}
-  $("registerButton").disabled=true; msg("registerMessage","Anmeldung wird übertragen …");
-  try{
-    const publicRef=doc(db,"registrations",String(number));
-    const privateRef=doc(db,"registrationPrivate",String(number));
-    await runTransaction(db,async tx=>{
-      const existing=await tx.get(publicRef);
-      if(existing.exists()) throw new Error("Diese Startnummer ist leider bereits vergeben.");
-      tx.set(publicRef,{driverName:payload.driverName,number:payload.number,vehicle:payload.vehicle,status:"pending",createdAt:serverTimestamp()});
-      tx.set(privateRef,{email:payload.email,discord:payload.discord,createdAt:serverTimestamp()});
+
+$("registerForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!configured) return;
+
+  const form = e.currentTarget;
+  const f = new FormData(form);
+  const number = Number(f.get("number"));
+
+  const payload = {
+    driverName: String(f.get("driverName")).trim(),
+    number,
+    vehicle: String(f.get("vehicle")).trim(),
+    email: String(f.get("email")).trim(),
+    discord: String(f.get("discord") || "").trim()
+  };
+
+  if (!f.get("accepted")) {
+    msg("registerMessage", "Bitte Regelwerk bestätigen.", true);
+    return;
+  }
+
+  if (!payload.driverName || !payload.vehicle ||
+      !payload.email || number < 2 || number > 99) {
+    msg("registerMessage", "Bitte alle Pflichtfelder korrekt ausfüllen.", true);
+    return;
+  }
+
+  $("registerButton").disabled = true;
+  msg("registerMessage", "Anmeldung wird übertragen …");
+
+  try {
+    const publicRef = doc(db, "registrations", String(number));
+    const privateRef = doc(db, "registrationPrivate", String(number));
+
+    await runTransaction(db, async tx => {
+      const existing = await tx.get(publicRef);
+
+      if (existing.exists()) {
+        throw new Error("Diese Startnummer ist leider bereits vergeben.");
+      }
+
+      tx.set(publicRef, {
+        driverName: payload.driverName,
+        number: payload.number,
+        vehicle: payload.vehicle,
+        status: "pending",
+        createdAt: serverTimestamp()
+      });
+
+      tx.set(privateRef, {
+        email: payload.email,
+        discord: payload.discord,
+        createdAt: serverTimestamp()
+      });
     });
-    e.currentTarget.reset(); msg("registerMessage","Danke! Deine Anmeldung ist eingegangen und erscheint jetzt im Fahrerfeld.");
-  }catch(err){console.error(err);msg("registerMessage",friendlyError(err),true);}
-  finally{$("registerButton").disabled=false;}
+
+    form.reset();
+    msg("registerMessage", "Danke! Deine Anmeldung ist eingegangen und erscheint jetzt im Fahrerfeld.");
+
+  } catch (err) {
+    console.error(err);
+    msg("registerMessage", friendlyError(err), true);
+  } finally {
+    $("registerButton").disabled = false;
+  }
 });
+
 
 $("adminToggle").addEventListener("click",()=>{$("adminPanel").classList.toggle("hidden");});
 $("loginForm").addEventListener("submit",async e=>{
